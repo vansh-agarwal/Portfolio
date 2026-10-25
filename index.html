@@ -51,12 +51,28 @@
         "knowsAbout": ["Machine Learning", "Natural Language Processing", "Transformers", "XGBoost", "Feature Engineering", "Computer Vision", "Edge AI", "Python", "FastAPI"],
         "sameAs": [
           "https://github.com/vansh-agarwal",
-          "https://www.linkedin.com/in/vansh-agarwal-3b4847322"
+          "https://www.linkedin.com/in/the-vansh-agarwal"
         ]
       }
     </script>
   </head>
   <body>
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <p class="loader__title">Vansh's road trip</p>
+      <div class="loader__scene" aria-hidden="true">
+        <span class="loader__cloud"></span><span class="loader__cloud"></span>
+        <div class="loader__road"></div>
+        <svg class="loader__car" viewBox="0 0 44 22">
+          <path d="M4 15 Q4 9 10 9 L14 4 Q15 3 17 3 L28 3 Q30 3 31 4 L35 9 Q41 9 41 15 L41 17 L4 17 Z" fill="#FF5A3C" stroke="#221C3B" stroke-width="2" stroke-linejoin="round" />
+          <path d="M16 5 L27 5 L31 9 L13 9 Z" fill="#CDE9FF" stroke="#221C3B" stroke-width="1.5" stroke-linejoin="round" />
+          <circle cx="12" cy="17" r="3.6" fill="#221C3B" /><circle cx="33" cy="17" r="3.6" fill="#221C3B" />
+          <circle cx="12" cy="17" r="1.4" fill="#FFF7E8" /><circle cx="33" cy="17" r="1.4" fill="#FFF7E8" />
+        </svg>
+      </div>
+      <div class="loader__bar" aria-hidden="true"><i id="loader-bar"></i></div>
+      <p class="loader__text" id="loader-text">Warming up the engine...</p>
+    </div>
+
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Reusable road divider drawn once, used between sections -->
@@ -244,6 +260,14 @@
         </div>
       </section>
 
+      <!-- ticker: decorative road-sign band -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__band">
+            <div class="ticker__group"><span>ML systems that ship</span><span>LLM agents</span><span>NLP pipelines</span><span>Edge AI</span><span>Quantum machine learning</span><span>Feature engineering</span><span>Honest evaluation</span><span>Deployed and in daily use</span></div>
+            <div class="ticker__group" aria-hidden="true"><span>ML systems that ship</span><span>LLM agents</span><span>NLP pipelines</span><span>Edge AI</span><span>Quantum machine learning</span><span>Feature engineering</span><span>Honest evaluation</span><span>Deployed and in daily use</span></div>
+        </div>
+      </div>
+
       <div class="road-divider" aria-hidden="true"><svg><use href="#road-curve" /></svg></div>
 
       <!-- ============ ABOUT ============ -->
@@ -338,6 +362,7 @@
                 <li>OpenCV</li>
                 <li>MediaPipe</li>
                 <li>ONNX Runtime</li>
+                <li>PennyLane</li>
               </ul>
             </article>
 
@@ -369,6 +394,8 @@
                 <li>Statistics</li>
                 <li>Computer Vision</li>
                 <li>Edge AI</li>
+                <li>Quantum Machine Learning</li>
+                <li>Biosignal / EEG Processing</li>
               </ul>
             </article>
           </div>
@@ -600,6 +627,27 @@
           </header>
 
           <ol class="timeline">
+            <li class="milestone milestone--featured reveal">
+              <div class="milestone__post" aria-hidden="true"><span>NEW</span><b>&#9733;</b></div>
+              <div class="milestone__card">
+                <p class="milestone__sign" aria-hidden="true">Research lab pit stop</p>
+                <p class="milestone__when">May 2026 to July 2026</p>
+                <h3 class="milestone__title">Research Intern</h3>
+                <p class="milestone__org">Centre for Neuroinformatics (CNI), VIT Chennai &middot; Chennai, on campus</p>
+                <p class="milestone__focus">Neonatal EEG seizure detection with classical and quantum-classical deep learning</p>
+                <ul class="milestone__bullets">
+                  <li>Built the data pipeline for a public neonatal EEG seizure dataset: preprocessing, windowing and feature extraction for model training.</li>
+                  <li>Trained and benchmarked classical baselines (including XGBoost) and a 1D-CNN, and built a hybrid 1D-CNN with a variational quantum circuit using PennyLane.</li>
+                  <li>Ran a structured literature review and gap analysis across classical deep learning for neonatal EEG, variational quantum circuits for EEG, and quantum machine learning for biosignals, written to IEEE standards.</li>
+                  <li>Worked in a small research team, running experiments on Google Colab, Kaggle and GPU cloud instances with the support of a GPU-hours grant.</li>
+                </ul>
+                <!-- TODO: add PyTorch or other frameworks to the chips only once confirmed -->
+                <ul class="chips chips--tech" aria-label="Tech used">
+                  <li>Python</li><li>PennyLane</li><li>XGBoost</li><li>Jupyter</li><li>Google Colab</li><li>Kaggle</li>
+                </ul>
+                <!-- No link for this entry, so no button -->
+              </div>
+            </li>
             <li class="milestone reveal">
               <div class="milestone__post" aria-hidden="true"><span>KM</span><b>01</b></div>
               <div class="milestone__card">
@@ -658,14 +706,23 @@
               </a>
             </li>
             <li>
-              <a href="https://www.linkedin.com/in/vansh-agarwal-3b4847322" target="_blank" rel="noopener">
-                <span class="contact__label">LinkedIn</span> linkedin.com/in/vansh-agarwal-3b4847322<span class="sr-only"> (opens in a new tab)</span>
+              <a href="https://www.linkedin.com/in/the-vansh-agarwal" target="_blank" rel="noopener">
+                <span class="contact__label">LinkedIn</span> linkedin.com/in/the-vansh-agarwal<span class="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
             <li>
               <a href="tel:+919707029229"><span class="contact__label">Phone</span> +91 97070 29229</a>
             </li>
           </ul>
+          <div class="next-stop reveal">
+            <h3 class="next-stop__title">Next stop: AI/ML internship</h3>
+            <div class="next-stop__copy">
+              <p>I'm open to AI/ML internships, and my engine is warm.</p>
+              <p>Email is the quickest way to flag me down.</p>
+              <!-- TODO preferred internship dates or duration: add a third <p> only once provided -->
+            </div>
+            <a class="btn btn--primary magnetic" href="mailto:vanshagarwal078@gmail.com?subject=AI%2FML%20internship">Email me about an internship</a>
+          </div>
           <p class="contact__trip reveal">
             Trip meter reads <b>2028 km</b>. Fun coincidence: that's also the year I graduate.
           </p>

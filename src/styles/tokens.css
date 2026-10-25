@@ -51,11 +51,15 @@
   --radius-md: 18px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --stroke: 3px;
+  --stroke: 2px;
   --border: var(--stroke) solid var(--ink);
-  --shadow-sm: 3px 3px 0 var(--ink);
-  --shadow: 6px 6px 0 var(--ink);
-  --shadow-lg: 10px 10px 0 var(--ink);
+  /* soft, layered shadows: the surface lifts instead of being stamped on */
+  --shadow-sm: 0 1px 2px rgb(34 28 59 / 0.1), 0 8px 16px -8px rgb(34 28 59 / 0.28);
+  --shadow: 0 1px 0 rgb(34 28 59 / 0.06), 0 22px 44px -24px rgb(34 28 59 / 0.4);
+  --shadow-lg: 0 2px 0 rgb(34 28 59 / 0.06), 0 36px 64px -28px rgb(34 28 59 / 0.5);
+
+  /* paper grain, a tiny tiled noise that gives flat colour some texture */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .11 0 0 0 0 .23 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
