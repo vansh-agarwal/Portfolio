@@ -1,6 +1,7 @@
 # Vansh Agarwal: portfolio
 
-A road-trip themed, single-page portfolio with a 3D avatar, built with Vite, TypeScript and Three.js.
+My personal site. One HTML page built with Vite, no framework.
+Each project is a cassette. Picking one loads a small game about it on the TV, with the write-up beside it.
 Fully static, deployed on GitHub Pages at https://vansh-agarwal.github.io/Portfolio/
 
 ## Run it locally
@@ -31,54 +32,13 @@ JSON-LD) at the top of `index.html`.
 ## Project structure
 
 ```
-index.html                 All page content, SEO tags, JSON-LD, and the inline SVG fallback avatar
-src/main.ts                Entry: loads fonts and styles, starts the UI modules
-src/styles/tokens.css      Colour, type, spacing, radius and shadow tokens
-src/styles/base.css        Reset, buttons, chips, nav, odometer, focus styles
-src/styles/sections.css    Hero, about, skills, work, experience, contact, footer
-src/ui/                    Nav, odometer, scroll reveals, magnetic buttons, extras, hero stage
-src/avatar/config.ts       Avatar settings: procedural or GLB, bone names, palette
-src/avatar/procedural.ts   The stylized character built from primitives
-src/avatar/glb.ts          Loader path for a real .glb model
-src/avatar/animator.ts     Breathing, weight shift, look-at, wave intro, groove reaction
-src/avatar/scene.ts        Renderer, camera, ground disc, input, render loop
-scripts/render-assets.mjs  Renders public/og.png and public/apple-touch-icon.png from the 3D scene
-tools/                     Dev-only render harness (not part of the production build)
-public/                    favicon.svg, og.png, apple-touch-icon.png
-assets/reference/          Reference photo for the avatar (not shipped)
+index.html          All the content
+src/main.css        All the styles
+src/main.ts         Loads the fonts, the stylesheet, the TV and the music
+src/television.ts   Switches tapes, write-ups and games
+src/games.ts        The six games, and the real numbers some of them use
+src/music.ts        The synth loop behind "Play some music"
+src/dom.ts          Small helpers
+public/vansh.webp   Portrait
+public/             Favicon, home-screen icon and share image
 ```
-
-## How the hero avatar loads
-
-1. The SVG illustration in `index.html` paints instantly and is the fallback.
-2. If WebGL works, reduced motion is off and Save-Data is off, Three.js is lazy-loaded on the first
-   interaction (or about 2.5 s after the page settles), and the 3D canvas crossfades in.
-3. The render loop pauses when the hero is off screen or the tab is hidden. Phones get a lower pixel
-   ratio and lighter geometry, with no post-processing (outlines use the cheap inverted-hull trick).
-
-## Swapping in a real .glb model
-
-1. Export a rigged character facing +Z, feet at the origin, about 1.75 units tall.
-2. Save it as `public/models/vansh.glb`.
-3. In `src/avatar/config.ts` set `source: 'glb'` and update `glb.bones` to match your skeleton
-   (Mixamo names are the default). Tweak `scale`, `yOffset` and `rotationY` if needed.
-
-The animator only talks to the `AvatarRig` interface in `src/avatar/rig.ts`, so the wave, look-at and
-groove reactions keep working with the new model.
-
-## Regenerating the share image and icon
-
-After changing the avatar, run:
-
-```bash
-npm run render-assets
-```
-
-This starts a temporary Vite server and uses headless Chrome to write `public/og.png` (1200x630) and
-`public/apple-touch-icon.png`. Set `CHROME_PATH` if Chrome isn't found automatically.
-`public/favicon.svg` is hand-made from the SVG avatar's head.
-
-## Budgets
-
-- JS: about 3.5 KB gzipped on first load; the Three.js scene chunk is about 158 KB gzipped and lazy.
-- Light theme only, AA contrast, keyboard navigable, reduced-motion aware.
