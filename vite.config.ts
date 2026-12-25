@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 
-// The repo is served at https://vansh-agarwal.github.io/Portfolio/
+// Served from the root of the custom domain: https://vanshagarwal.tech/
 export default defineConfig({
-  base: '/Portfolio/',
+  base: '/',
   build: {
     outDir: 'dist',
     target: 'es2020',

@@ -2,15 +2,15 @@
 
 My personal site. One HTML page built with Vite, no framework.
 Each project is a cassette. Picking one loads a small game about it on the TV, with the write-up beside it.
-Fully static, deployed on GitHub Pages at https://vansh-agarwal.github.io/Portfolio/
+Fully static, deployed on GitHub Pages at https://vanshagarwal.tech/
 
 ## Run it locally
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/Portfolio/
+npm run dev        # http://localhost:5173/
 npm run build      # type-checks, then builds to dist/
-npm run preview    # serves dist/ at http://localhost:4173/Portfolio/
+npm run preview    # serves dist/ at http://localhost:4173/
 ```
 
 Node 20 or newer is required (CI uses Node 22).
@@ -22,12 +22,12 @@ Deployment is automatic through `.github/workflows/deploy.yml`.
 1. Push this repo to `github.com/vansh-agarwal/Portfolio`.
 2. On GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions** (one-time setup).
 3. Push to `main`. The workflow runs `npm ci` and `npm run build`, then publishes `dist/`.
-4. Watch progress in the **Actions** tab. The site goes live at https://vansh-agarwal.github.io/Portfolio/
+4. Watch progress in the **Actions** tab. The site goes live at https://vanshagarwal.tech/
 
 You can also trigger a deploy by hand from **Actions > Deploy to GitHub Pages > Run workflow**.
 
-If the repo is ever renamed, update `base` in `vite.config.ts` and the absolute URLs (canonical, Open Graph,
-JSON-LD) at the top of `index.html`.
+The custom domain is set in **Settings > Pages**. If it ever changes, update the absolute URLs (canonical, Open Graph,
+JSON-LD) at the top of `index.html`. Without a custom domain, set `base` in `vite.config.ts` back to `/Portfolio/`.
 
 ## Project structure
 
